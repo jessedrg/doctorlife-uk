@@ -36,7 +36,7 @@ const sections: Section[] = [
   },
   {
     title: "5. Liability",
-    body: "DoctorLife is a technology intermediary platform connecting patients with independent GMC-registered doctors. DoctorLife does not provide medical services or make diagnoses. The doctor handling your case acts solely under their own professional judgement and is solely responsible for the medical act. The contractual relationship for the medical act is established directly between the patient and the doctor, not with DoctorLife.",
+    body: "DoctorLife Health SL is a technology intermediary platform connecting patients with independent GMC-registered doctors. DoctorLife does not provide medical services or make diagnoses. The doctor handling your case acts solely under their own professional judgement and is solely responsible for the medical act. The contractual relationship for the medical act is established directly between the patient and the doctor, not with DoctorLife.",
   },
   {
     title: "6. Intellectual property",
