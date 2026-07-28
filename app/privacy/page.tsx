@@ -20,7 +20,7 @@ type Section = {
 const sections: Section[] = [
   {
     title: "Data controller",
-    body: "DoctorLife — hello@doctorlife.io. We process your data in line with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.",
+    body: "DoctorLife Health SL — hello@doctorlife.io. We process your data in line with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.",
   },
   {
     title: "Data Protection Officer",
