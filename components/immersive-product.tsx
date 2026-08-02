@@ -7,73 +7,7 @@ import { QuizTrigger } from "./quiz-trigger";
 import { metrics, LOSS_STAT } from "@/lib/data";
 
 export function ImmersiveProduct() {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    // iOS Safari requires these to be set via JS, not just JSX attributes
-    video.muted = true;
-    video.defaultMuted = true;
-    video.setAttribute("muted", "");
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
-
-    const tryPlay = () => {
-      if (!video.paused) return;
-      // Re-ensure muted before every play attempt (iOS resets it sometimes)
-      video.muted = true;
-      video.play().catch(() => {});
-    };
-
-    // Fire on every data-ready event
-    video.addEventListener("canplay", tryPlay, { passive: true });
-    video.addEventListener("canplaythrough", tryPlay, { once: true });
-    video.addEventListener("loadeddata", tryPlay, { once: true });
-    video.addEventListener("loadedmetadata", tryPlay, { once: true });
-
-    // Attempt immediately
-    tryPlay();
-
-    // IntersectionObserver: re-play whenever the video enters viewport
-    // (handles the case where iOS pauses background videos)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) tryPlay();
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(video);
-
-    // On first user touch anywhere on the page, try to play
-    // (needed for iOS Low Power Mode and some restricted autoplay policies)
-    const onTouch = () => tryPlay();
-    document.addEventListener("touchstart", onTouch, { once: true, passive: true });
-    document.addEventListener("touchend", onTouch, { once: true, passive: true });
-
-    // Re-attempt when tab becomes visible again
-    const onVisibility = () => {
-      if (!document.hidden) tryPlay();
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-
-    // Re-attempt on page focus (e.g. returning from another app on mobile)
-    window.addEventListener("focus", tryPlay, { passive: true });
-
-    // Force-load the video resource
-    video.load();
-
-    return () => {
-      observer.disconnect();
-      video.removeEventListener("canplay", tryPlay);
-      document.removeEventListener("touchstart", onTouch);
-      document.removeEventListener("touchend", onTouch);
-      document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("focus", tryPlay);
-    };
-  }, []);
 
   // Set height so the section fills exactly the viewport when scrolled into view.
   // Strategy: when section.scrollTop === 0, the section top is at window.scrollY
@@ -140,23 +74,20 @@ export function ImmersiveProduct() {
         height: "calc(100svh - 120px)",
       }}
     >
-      {/* video de fondo a pantalla completa */}
-      <video
-        ref={videoRef}
-        src="/products/pills-pen.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-        disablePictureInPicture
-        preload="metadata"
-        x-webkit-airplay="deny"
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover"
-        style={{ objectPosition: "center top" }}
+      {/* bloque de fondo oscuro de marca (mismo tono que el fundido) */}
+      <div
+        className="absolute inset-0"
+        style={{ background: "radial-gradient(120% 90% at 50% 25%, #241a10 0%, #1a1209 45%, #120c07 100%)" }}
+      />
+      {/* imagen de las plumas GLP-1 flotando */}
+      <img
+        src="/products/glp1-pens.png"
+        alt="GLP-1 injection pens"
+        className="absolute inset-0 h-full w-full object-contain object-center"
+        style={{ padding: "clamp(80px, 14vh, 200px) 16px" }}
       />
       {/* overlay oscuro para legibilidad del texto */}
-      <div className="absolute inset-0 bg-black/50 md:bg-black/40" />
+      <div className="absolute inset-0 bg-black/40 md:bg-black/30" />
       {/* fundido suave hacia la sección siguiente */}
       <div
         className="pointer-events-none absolute bottom-0 left-0 right-0"
