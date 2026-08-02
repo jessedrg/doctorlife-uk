@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 // Único dominio que SÍ debe ser indexado por Google.
-const PRODUCTION_HOST = "doctorlife.io";
+const PRODUCTION_HOST = "doctorlife-uk.com";
 
 /**
- * En cualquier host que no sea producción (dev.doctorlife.io, previews de
+ * En cualquier host que no sea producción (dev.doctorlife-uk.com, previews de
  * Vercel *.vercel.app, localhost, etc.) añadimos la cabecera
  * `X-Robots-Tag: noindex, nofollow` a TODAS las respuestas. Así ningún
  * entorno de desarrollo se indexa aunque tenga contenido idéntico al de
